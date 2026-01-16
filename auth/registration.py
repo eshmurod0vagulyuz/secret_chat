@@ -1,6 +1,6 @@
 from core.db_settings import execute_query
 
-active_user = None
+active_user:  None
 
 
 def register() -> bool:
