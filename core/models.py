@@ -34,3 +34,15 @@ messages = """
                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
            ) \
            """
+
+private_chat="""
+            CREATE TABLE IF NOT EXISTS private_chat
+            (
+            id BIGSERIAL PRIMARY KEY,
+            user_id BIGINT REFERENCES users(id) ON DELETE CASCADE,
+            to_user_id BIGINT REFERENCES users(id) ON DELETE CASCADE,
+            message VARCHAR(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+
+"""

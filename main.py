@@ -2,6 +2,8 @@ from typing import Callable
 
 from auth import registration
 from chat import function
+from core.db_settings import execute_query
+from core.models import private_chat
 from utils import menus
 
 
@@ -14,7 +16,7 @@ def show_auth_menu() -> Callable | None:
     option = input("Enter your option: ")
     if option == "1":
         if registration.login():
-            print("Welcome to main menu")
+            print(f"Welcome to main menu, {registration.active_user['username']}")
             return show_main_menu()
         print("Username or password is incorrect")
 
@@ -41,15 +43,18 @@ def show_main_menu() -> Callable:
     elif option == "2":
         function.show_my_groups()
     elif option == "3":
-        function.join_group()
+        if function.join_group() == "back_to_menu":
+            return show_main_menu()
+
     elif option == "4":
         print("Goodbye")
         return show_auth_menu()
     else:
         print("Invalid option!")
 
-    return show_auth_menu()
+    return show_main_menu()
 
 
 if __name__ == '__main__':
+    execute_query(private_chat)
     show_auth_menu()
